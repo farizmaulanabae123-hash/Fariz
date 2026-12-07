@@ -1,0 +1,6 @@
+{
+  "name": "Drawing-Rizz",
+  "description": "Aplikasi belajar menggambar langkah demi langkah dengan animasi tangan, mode pemula & menengah, serta panduan AI Premium dari foto galeri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

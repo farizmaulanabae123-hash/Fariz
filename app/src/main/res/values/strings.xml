@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Drawing-Rizz</string>
+    <string name="tagline_studio">Belajar Menggambar Langkah demi Langkah</string>
+    <string name="sign_in_title">Masuk ke Studio Drawing-Rizz</string>
+    <string name="sign_in_subtitle">Simpan gambar favorit, hasil karya, dan tutorial AI Premium langsung ke akunmu.</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="nav_explore">Jelajah</string>
+    <string name="nav_premium">Premium AI</string>
+    <string name="nav_favorites">Favorit</string>
+    <string name="mode_beginner">Mode Pemula</string>
+    <string name="mode_intermediate">Mode Menengah</string>
+    <string name="btn_next_step">Lanjut</string>
+    <string name="btn_prev_step">Kembali</string>
+    <string name="btn_finish_draw">Selesai &amp; Simpan</string>
+    <string name="btn_replay_hand">Putar Tangan</string>
+    <string name="btn_upload_photo">Upload Gambar dari Galeri</string>
+    <string name="premium_title">Drawing-Rizz Premium</string>
+</resources>

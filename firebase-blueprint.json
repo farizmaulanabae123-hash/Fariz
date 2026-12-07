@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Studio profile and Drawing-Rizz Premium activation status for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the studio header."
+        },
+        "premiumActive": {
+          "type": "boolean",
+          "description": "Whether Drawing-Rizz Premium AI upload studio is activated."
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Number of completed drawing tutorials."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "premiumActive", "completedCount", "createdAt", "updatedAt"]
+    },
+    "FavoriteTutorial": {
+      "title": "FavoriteTutorial",
+      "description": "A drawing tutorial bookmarked by the user in Favorit.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "tutorialId": {
+          "type": "string",
+          "description": "Identifier of the favorited tutorial."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the drawing tutorial."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category name (Hewan, Buah, Pemandangan, Kartun, Anime, Wajah Manusia, Premium AI)."
+        },
+        "difficultyMode": {
+          "type": "string",
+          "enum": ["PEMULA", "MENENGAH"],
+          "description": "Preferred difficulty mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "tutorialId", "title", "category", "difficultyMode", "createdAt"]
+    },
+    "CustomTutorial": {
+      "title": "CustomTutorial",
+      "description": "Step-by-step drawing tutorial automatically generated from a user-uploaded gallery image via Drawing-Rizz Premium.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Detected subject title in Indonesian."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label, e.g. Premium AI."
+        },
+        "difficultyMode": {
+          "type": "string",
+          "enum": ["PEMULA", "MENENGAH"],
+          "description": "Selected detail mode for the generated guide."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short guidance summary in Indonesian."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Ordered step-by-step drawing stages with normalized vector strokes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "category", "difficultyMode", "summary", "steps", "createdAt", "updatedAt"]
+    },
+    "SavedDrawing": {
+      "title": "SavedDrawing",
+      "description": "User's saved canvas strokes and progress for a tutorial.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "tutorialId": {
+          "type": "string",
+          "description": "Associated tutorial ID."
+        },
+        "tutorialTitle": {
+          "type": "string",
+          "description": "Display title of the drawing."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the drawing."
+        },
+        "difficultyMode": {
+          "type": "string",
+          "enum": ["PEMULA", "MENENGAH"],
+          "description": "Mode used while drawing."
+        },
+        "completedSteps": {
+          "type": "integer",
+          "description": "Number of completed tutorial stages."
+        },
+        "totalSteps": {
+          "type": "integer",
+          "description": "Total number of stages in the tutorial."
+        },
+        "strokes": {
+          "type": "array",
+          "description": "User-drawn strokes saved as normalized coordinates and color/width attributes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "tutorialId", "tutorialTitle", "category", "difficultyMode", "completedSteps", "totalSteps", "strokes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user studio profile and Premium status."
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/FavoriteTutorial" },
+      "description": "User-saved favorite tutorials."
+    },
+    "/users/{userId}/custom_tutorials/{customId}": {
+      "schema": { "$ref": "#/entities/CustomTutorial" },
+      "description": "User-generated Premium AI tutorials from uploaded photos."
+    },
+    "/users/{userId}/saved_drawings/{drawingId}": {
+      "schema": { "$ref": "#/entities/SavedDrawing" },
+      "description": "Saved user artwork strokes and stage progress."
+    }
+  }
+}
